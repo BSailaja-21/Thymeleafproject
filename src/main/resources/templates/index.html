@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>Product management</title>
+	</head>
+	<style>
+		/* -------------------------------------------------------------------------------- */
+		/* 1. Define a text‑color animation that loops through theme‑friendly shades using @keyframes */
+		/* -------------------------------------------------------------------------------- */
+		@keyframes fadeText {
+		  0%   { color: rgb(0, 255, 0); }  /* primary blue */
+		  33%  { color: rgb(255, 0, 128); }  /* success green */
+		  66%  { color: rgb(0, 0, 255); }  /* warning amber */
+		  100% { color: rgb(255, 255, 0); }
+		}
+		h1{
+			text-align: center;
+			text-decoration: none;
+			background-color: pink;
+			padding: 20px;
+			color: aliceblue;
+		}
+
+		/* -------------------------------------------------------------------------------- */
+		/* 2. Extend your exact selector to include the animation and initial color */
+		/* -------------------------------------------------------------------------------- */
+		h1 + a[href="/addProductForm"] {
+		  display: block;
+		  width: 100%;
+		  margin: 8px 0 14px;
+		  text-align: center;
+		  font-size: 2rem;
+
+		  /* animation hook */
+		  color: #007bff;
+		  animation: fadeText 4s ease-in-out infinite alternate;
+		}
+
+		/* -------------------------------------------------------------------------------- */
+		/* 3. Honor user preferences for reduced motion to ensure accessibility */
+		/* -------------------------------------------------------------------------------- */
+		@media (prefers-reduced-motion: reduce) {
+		  h1 + a[href="/addProductForm"] {
+		    animation: none;
+		  }
+		}
+
+		/* ----------------------------------------
+		   Disable underline for your specific link
+		   ---------------------------------------- */
+
+		/* "Add New Product" link (exact match with href="/addProductForm") */
+		a[href="/addProductForm"] {
+		  text-decoration: none;
+		}
+
+		/* Globally suppress underline for all Edit and Delete links by detecting parts of their URLs */
+		a[href*="/showFormForUpdate/"],
+		a[href*="/deleteProduct/"] {
+		  text-decoration: none;
+		}
+
+		/* Ensure no underlines in any anchor pseudo-state */
+		a:link,
+		a:visited,
+		a:hover,
+		a:active {
+		  text-decoration: none;
+		}
+
+		/* ------------------------------------
+		   GLOBAL RESET for your TABLE layout
+		   ------------------------------------ */
+		table {
+		  /* Make cells share a clean border — overrides old table="5" attrs */
+		  border-collapse: collapse !important;
+		  width: 100% !important;
+		}
+
+		/* Force consistent borders & padding across all cells */
+		table, th, td {
+		  border: 2px solid #666 !important;
+		  padding: 8px 12px !important;
+		  background-color: transparent !important;
+		  text-align: center !important;
+		   vertical-align: middle !important;
+		}
+
+		/* ------------------------------------
+		   ZEBRA STRIPING & HOVER STYLING
+		   ------------------------------------ */
+		/* Alternate row color for readability */
+		table tbody tr:nth-child(even) td {
+		  background-color: #f5f5f5 !important;
+		}
+
+		/* Highlight row on hover */
+		table tbody tr:hover td {
+		  background-color: #e8f4fc !important;
+		}
+
+		/* ------------------------------------
+		   EDIT & DELETE link styling via URL matching
+		   ------------------------------------ */
+		/* “Edit” (showFormForUpdate) */
+		a[href*="/showFormForUpdate/"] {
+		  display: inline-block;
+		  margin-right: 6px;
+		  background-color: rgb(0, 0, 255);
+		  color: rgb(255, 255, 255);
+		  padding: 4px 8px;
+		  text-decoration: none;
+		  font-size: 0.9rem;
+		  border-radius: 3px;
+		  transition: background-color 0.2s;
+		}
+		a[href*="/showFormForUpdate/"]:hover {
+		  background-color: rgb(255, 0, 255);
+		}
+
+		/* “Delete” (deleteProduct) */
+		a[href*="/deleteProduct/"] {
+		  display: inline-block;
+		  background-color: rgb(255, 0, 0);
+		  color: white;
+		  padding: 4px 8px;
+		  text-decoration: none;
+		  font-size: 0.9rem;
+		  border-radius: 3px;
+		  transition: background-color 0.2s;
+		}
+		a[href*="/deleteProduct/"]:hover {
+		  background-color: rgb(0, 255, 0);
+		}
+
+	</style>
+	<body>
+		<h1 text-align="center" bg-color="pink">
+			Product list
+		</h1>
+		<a th:href="@{/addProductForm}"> ➕ Add New Product</a><br/>
+			<table border="5" bgColor="pink" cellPadding="7">
+				<tr>
+					<th>id</th>
+					<th>name</th>
+					<th>price</th>
+					<th>count</th>
+					<th>actions</th>
+				</tr>
+				<tr th:each="p:${Products}">
+					<td th:text="${p.id}"></td>
+					<td th:text="${p.name}"></td>
+					<td th:text="${p.price}"></td>
+					<td th:text="${p.count}"></td>
+					<td>
+						<a th:href="@{'/showFormForUpdate/'+${p.id}}"> ✎Edit</a>
+						<a th:href="@{'/deleteProduct/'+${p.id}}">🗑Delete</a>
+					</td>
+				</tr>
+			</table>
+				
+			</body>
+</html>

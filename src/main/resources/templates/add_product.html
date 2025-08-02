@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>add-product</title>
+	</head>
+	<style>
+		/* =============================== */
+		/*  Universal page & font base     */
+		/* =============================== */
+		body {
+		  font-family: Arial, sans-serif;
+		  background-color: #f2f4f7;
+		  color: #333;
+		  margin: 0;
+		  padding: 0 1rem;
+		  line-height: 1.48;
+		}
+
+		/* =============================== */
+		/*  Centered header & layout       */
+		/* =============================== */
+		h1 {
+		  margin-top: 2rem;
+		  text-align: center;
+		  font-size: 1.8rem;
+		  color: #35495e;
+		}
+
+		/* Center the form and give it card-style */
+		form {
+		  max-width: 380px;
+		  margin: 2rem auto 1.5rem;
+		  padding: 1.6rem;
+		  background: #fff;
+		  border: 1px solid #ccc;
+		  border-radius: 6px;
+		  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.08);
+		  box-sizing: border-box;
+		}
+
+		/* =============================== */
+		/*  Input styles                   */
+		/* =============================== */
+		/* Apply to both number and text inputs */
+		form input[type="text"],
+		form input[type="number"] {
+		  width: 100%;
+		  padding: 10px 15px;
+		  
+		  font-size: 1rem;
+		  border: 1px solid rgb(255, 0, 128);
+		  border-radius: 3px;
+		  box-sizing: border-box;
+		  transition: border-color 0.2s ease-in-out;
+		}
+
+		form input[type="text"]:focus,
+		form input[type="number"]:focus {
+		  border-color: #007bff;
+		  outline: none;
+		}
+
+		/* Accessibility: stop flashing focus */
+		@media (prefers-reduced-motion: reduce) {
+		  form input[type="text"],
+		  form input[type="number"] {
+		    transition: none;
+		  }
+		}
+
+		/* =============================== */
+		/*  Submit button styling          */
+		/* =============================== */
+		form button[type="submit"] {
+		  display: block;
+		  width: 100%;
+		  padding: 10px 0;
+		  font-size: 1rem;
+		  background-color: rgb(255, 128, 192);
+		  color: white;
+		  border: none;
+		  border-radius: 4px;
+		  cursor: pointer;
+		  transition: background-color 0.2s ease-in-out;
+		}
+
+		form button[type="submit"]:hover {
+		  background-color: rgb(255, 0, 128);
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+		  form button[type="submit"] {
+		    transition: none;
+		  }
+		}
+
+		/* =============================== */
+		/*  “Back to Home” link styling    */
+		/* =============================== */
+		a[href="/"] {
+		  display: block;
+		  width: 100%;
+		  max-width: 360px;
+		  margin: 1.4rem auto;
+		  text-align: center;
+		  font-size: 0.95rem;
+		  color: rgb(0, 0, 255);
+		  text-decoration: none;
+		  transition: color 0.2s;
+		}
+
+		a[href="/"]:hover {
+		  color: rgb(0, 0, 255);
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+		  a[href="/"] {
+		    transition: none;
+		  }
+		}
+
+		/* =============================== */
+		/*  Replace default “Name:”, “Price:” labels */
+		/*  with visually aligned spacing                 */
+		/* =============================== */
+		/* Target bare text nodes before inputs and force a block-level layout */
+		form input[type="text"],
+		form input[type="number"],
+		form button[type="submit"] {
+		  display: block;
+		  margin-left: auto;
+		}
+
+		form input[type="text"]::placeholder,
+		form input[type="number"]::placeholder {
+		  color: #bbb;
+		}
+		/* ─────────────────────────────────────────
+		    Style “Back to Home” link (href exactly "/")
+		   ───────────────────────────────────────── */
+		   
+		a[href="/"] {
+		  
+		  display: inline-block;               /* enables padding and center margin */
+		  margin: 1.5rem auto;                /* vertical spacing, centered in container */
+		  color: #007bff;                     /* primary blue */
+		  border: 2px solid #007bff;
+		  padding: 6px 4px;
+		  font-size: 1rem;
+		  background: none;
+		  border-radius: 4px;
+		  text-decoration: none;             /* removes underline */
+		  transition: background-color 0.2s ease, color 0.2s ease;
+		  cursor: pointer;
+		}
+
+		/* Hover & focus feedback */
+		a[href="/"]:hover,
+		a[href="/"]:focus {
+		  background-color: #007bff;
+		  color: white;
+		  outline: none;
+		}
+
+		/* Ensure text underline is removed in all link states */
+		a[href="/"]:link,
+		a[href="/"]:visited,
+		a[href="/"]:hover,
+		a[href="/"]:active {
+		  text-decoration: none;
+		}
+		/*──────────────────────────────────────────────────────────
+		  Center “Back to Home” link beneath the form (no HTML changes)
+		──────────────────────────────────────────────────────────*/
+		body {
+		  text-align: center;
+		}
+
+		a[href="/"] {
+			top:5%;
+		
+		  display: inline-block;
+		  margin: 1.0rem auto;
+		  text-decoration: none;
+		  cursor: pointer;
+		}
+
+		a[href="/"]:hover,
+		a[href="/"]:focus {
+		  color: rgb(0, 0, 255);
+		}
+
+		/* Ensure the link stays target-only with no underlines */
+		a[href="/"]:link,
+		a[href="/"]:visited {
+		  text-decoration: none;
+		}
+
+
+
+	</style>
+	<body>
+		<h1>Add New Product</h1>
+		<form th:action="@{/saveProduct}" th:object="${addproduct}" method="post">
+			Name:<input type="text" th:field="*{name}"/><br>
+			Price:<input type="number" th:field="*{price}"/><br>
+			Count:<input type="number" th:field="*{count}"/><br>
+			<button type="Submit" >save</button>
+			
+		</form>
+		<br><br>
+		<a th:href="@{/}">Back to Home</a>
+	</body>
+</html>
